@@ -76,8 +76,9 @@ ENV PIXI_LOCKED=true
 
 USER ${NB_USER}
 
-# Register the course kernel into the image (also verifies the env at build)
-RUN /home/jovyan/.pixi/envs/default/bin/python -m ipykernel install \
+# Verify JupyterLab is executable and register the course kernel at build time.
+RUN jupyter lab --version && \
+    /home/jovyan/.pixi/envs/default/bin/python -m ipykernel install \
         --user --name scanpy --display-name scanpy
 
 WORKDIR ${HOME}

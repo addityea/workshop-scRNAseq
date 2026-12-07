@@ -2,6 +2,7 @@
 set -e
 
 HOME="/home/jovyan"
+export PATH="${HOME}/.pixi/envs/default/bin:${HOME}/.pixi/bin:${PATH}"
 
 # The scanpy environment and the 'scanpy' kernel are baked into the image at
 # build time (see containers/dockerfiles/scanpy.Dockerfile); nothing is
